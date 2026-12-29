@@ -3,6 +3,8 @@
 // Klíč zadává správce ve svém prohlížeči, v kódu ani v repozitáři není.
 {
   const REPO = 'dominikzaoral/deskovky', API = `https://api.github.com/repos/${REPO}/contents/`;
+  // Bez tohoto by GitHub k úpravě veřejně připsal skutečný e-mail z účtu.
+  const KDO = {name: 'dominikzaoral', email: '277665516+dominikzaoral@users.noreply.github.com'}, PODPIS = {author: KDO, committer: KDO};
   let klic = pref.get('klic') || '', docasny = '';
   const u = $('uprava');
   const s = window.sprava = {zapnuta: false, formular};
@@ -24,7 +26,7 @@
     for (let pokus = 0; ; pokus++) {
       const {sha, data} = await cti(), nova = zmena(data);
       try {
-        await api('games.json', {method: 'PUT', body: JSON.stringify({message: zprava, sha, branch: 'main', content: doB64(JSON.stringify(nova, null, 1) + '\n')})});
+        await api('games.json', {method: 'PUT', body: JSON.stringify({message: zprava, sha, branch: 'main', ...PODPIS, content: doB64(JSON.stringify(nova, null, 1) + '\n')})});
         return nastavHry(nova);
       } catch (e) { if (e.status !== 409 || pokus) throw e; }
     }
@@ -116,7 +118,7 @@
     c.width = Math.round(o.width * m); c.height = Math.round(o.height * m);
     c.getContext('2d').drawImage(o, 0, 0, c.width, c.height);
     const data = c.toDataURL('image/jpeg', .82), cesta = `fotky/${jmeno}-${Date.now().toString(36)}.jpg`;
-    await api(cesta, {method: 'PUT', body: JSON.stringify({message: `Fotka: ${jmeno}`, branch: 'main', content: data.split(',')[1]})});
+    await api(cesta, {method: 'PUT', body: JSON.stringify({message: `Fotka: ${jmeno}`, branch: 'main', ...PODPIS, content: data.split(',')[1]})});
     nahledy[cesta] = data;
     return cesta;
   }
