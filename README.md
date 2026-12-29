@@ -1,5 +1,7 @@
 # Naše deskovky
 
+**Přesunuto do [Knihovny](https://github.com/dominikzaoral/knihovna).** Tenhle repozitář už jen přesměrovává staré odkazy, data ani kód tady neupravovat.
+
 Online katalog deskových her: police, mapa večera (čas × náročnost), karty, seznam, přání, podrobnosti ke hře, filtry a losování.
 Statická stránka na GitHub Pages, bez serveru a bez sestavování.
 
