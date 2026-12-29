@@ -12,12 +12,14 @@ const MOTIVY = [
   '<path fill-rule="evenodd" d="M50 4 90 27v46L50 96 10 73V27Zm0 16L24 35v30l26 15 26-15V35Z"/>',
   '<path d="M50 6a19 19 0 0 1 11 34h9v9H61c1 16 8 27 17 35v10H22V84c9-8 16-19 17-35H30v-9h9A19 19 0 0 1 50 6Z"/>',
   '<path d="m14 24 34-12 26 70-34 12Z"/><path d="M58 10h30a5 5 0 0 1 5 5v62a5 5 0 0 1-5 5h-6Z"/>'];
-const VEL = {mala: ['62%', '34px', 1], stredni: ['82%', '46px', 1.35], velka: ['96%', '60px', 1.75]};
+const VEL = {mala: [172, 34], stredni: [206, 42], velka: [240, 54]};   // výška a nejmenší šířka krabice na polici
+const CASY = [['Do 15 minut', 15], ['Do půl hodiny', 30], ['Do hodiny', 60], ['Na celý večer', Infinity]];
+const NAROKY = [['Úplná pohoda', 1, 1], ['Lehká', 2, 2], ['Chce to přemýšlet', 3, 3], ['Pořádná výzva', 4, 5]];
 const pref = {get(k) { try { return localStorage.getItem('deskovky.' + k); } catch { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem('deskovky.' + k) : localStorage.setItem('deskovky.' + k, v); } catch {} }};
 
 let hry = [], videt = [], chyba = '';
-let pohled = ['police', 'karty', 'seznam'].includes(pref.get('pohled')) ? pref.get('pohled') : 'police';
+let pohled = ['police', 'mapa', 'karty', 'seznam'].includes(pref.get('pohled')) ? pref.get('pohled') : 'police';
 const nahledy = {};   // čerstvě nahrané fotky, než je GitHub Pages zveřejní
 
 const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.codePointAt(0)) >>> 0, 7);
@@ -56,18 +58,19 @@ function filtruj() {
   $('zrus').hidden = !(slova.length || n || t || v || k);
 }
 
-function police() {
-  const bunky = []; let b = [], plno = 0;
-  for (const h of videt) {
-    const v = (VEL[h.velikost] || VEL.stredni)[2];
-    if (b.length && plno + v > 7.2) { bunky.push(b); b = []; plno = 0; }
-    b.push(h); plno += v;
-  }
-  if (b.length) bunky.push(b);
-  return `<div class="shelf">${bunky.map(x => `<div class="cell">${x.map(h => {
-    const [w, t] = VEL[h.velikost] || VEL.stredni;
-    return `<button class="spine${h.pujceno ? ' off' : ''}" data-id="${esc(h.id)}" style="${styl(h)};--w:${w};--t:${t}"><b>${esc(h.nazev)}</b><span>${h.pujceno ? 'půjčeno' : esc(hraci(h))}</span></button>`;
-  }).join('')}</div>`).join('')}</div>`;
+const kdo = h => h.pujceno ? 'půjčeno' : esc(hraci(h));
+const police = () => `<div class="shelf">${videt.map(h => {
+  const [v, s] = VEL[h.velikost] || VEL.stredni;
+  return `<button class="${h.pujceno ? 'off' : ''}" data-id="${esc(h.id)}" style="${styl(h)};--v:${v}px;--s:${s}px"><b>${esc(h.nazev)}</b><span>${kdo(h)}</span></button>`;
+}).join('')}</div>`;
+function mapa() {
+  const cas = h => h.casDo || h.casOd, stitky = r => r.map(h => `<button data-id="${esc(h.id)}" style="${styl(h)}"><b>${esc(h.nazev)}</b><span>${kdo(h)}</span></button>`).join('');
+  const radky = NAROKY.map(([nazev, od, dO]) => {
+    const r = videt.filter(h => cas(h) && h.narocnost >= od && h.narocnost <= dO);
+    return r.length ? `<h3>${nazev}</h3>` + CASY.map(([t, m], i) => `<div class="pole"><h4>${t}</h4>${stitky(r.filter(h => cas(h) <= m && (!i || cas(h) > CASY[i - 1][1])))}</div>`).join('') : '';
+  }).join('');
+  const zbytek = videt.filter(h => !cas(h) || !h.narocnost);   // bez času nebo náročnosti je nejde zařadit
+  return `<div class="mapa"><span></span>${CASY.map(c => `<h2>${c[0]}</h2>`).join('')}${radky}${zbytek.length ? `<h3>Chybí čas nebo náročnost</h3><div class="pole bez">${stitky(zbytek)}</div>` : ''}</div>`;
 }
 const karty = () => `<div class="cards">${videt.map(h => `<button class="card" data-id="${esc(h.id)}">${obal(h)}<h3>${esc(h.nazev)}</h3>
   <p>${[lidi(h), cas(h) && cas(h) + ' min', h.vek && `od ${+h.vek} let`].filter(Boolean).map(esc).join(', ')}</p>${h.pujceno ? '<span class="tag">Půjčeno</span>' : ''}</button>`).join('')}</div>`;
@@ -83,17 +86,8 @@ function kresli() {
   $('obsah').innerHTML = chyba ? `<div class="empty"><h2>Katalog se nenačetl</h2><p>${esc(chyba)}</p></div>`
     : !hry.length ? `<div class="empty"><h2>Police zatím čeká na první hru</h2><p>Hry se přidávají ve Správě katalogu dole na stránce. Jak bude katalog vypadat plný, ukazuje <a href="?ukazka">ukázka s vymyšlenou sbírkou</a>.</p></div>`
     : !videt.length ? `<div class="empty"><h2>Tomuhle nic neodpovídá</h2><p>Zkus uvolnit počet hráčů nebo čas, případně zrušit filtry.</p></div>`
-    : {police, karty, seznam}[pohled]();
-  doplnPolici();
+    : {police, mapa, karty, seznam}[pohled]();
 }
-// Prázdné přihrádky do konce řady, aby byla police celá.
-function doplnPolici() {
-  const p = document.querySelector('.shelf'); if (!p) return;
-  p.querySelectorAll('.cell:empty').forEach(c => c.remove());
-  const sl = getComputedStyle(p).gridTemplateColumns.split(' ').length, n = (sl - p.children.length % sl) % sl;
-  for (let i = 0; i < n; i++) p.append(Object.assign(document.createElement('div'), {className: 'cell'}));
-}
-addEventListener('resize', doplnPolici);
 function nastavHry(data) {
   hry = data.filter(h => h && h.id && h.nazev); chyba = '';
   const s = $('f-kat'), byla = s.value;

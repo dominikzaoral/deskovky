@@ -1,6 +1,6 @@
 # Naše deskovky
 
-Online katalog deskových her: police, karty, seznam, podrobnosti ke hře, filtry a losování.
+Online katalog deskových her: police, mapa večera (čas × náročnost), karty, seznam, podrobnosti ke hře, filtry a losování.
 Statická stránka na GitHub Pages, bez serveru a bez sestavování.
 
 ## Soubory
