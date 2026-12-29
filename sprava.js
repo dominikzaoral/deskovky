@@ -66,7 +66,7 @@
       <div class="grid">${cislo('hraciOd', 'Hráčů od', h, 1, 99)}${cislo('hraciDo', 'Hráčů do (99 = a víc)', h, 1, 99)}${pole('nejlepsi', 'Nejlepší v (např. 3, 4)', h)}${cislo('casOd', 'Minut od', h, 1, 9999)}${cislo('casDo', 'Minut do', h, 1, 9999)}${cislo('vek', 'Věk od', h, 1, 99)}</div>
       <div class="grid"><label>Náročnost<select id="u-narocnost"><option value="">Neuvedeno</option>${['Velmi snadná', 'Snadná', 'Střední', 'Náročná', 'Velmi náročná'].map((t, i) => `<option value="${i + 1}" ${h.narocnost === i + 1 ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       ${cislo('hodnoceni', 'Hodnocení 1–10', h, 1, 10)}<label>Velikost krabice<select id="u-velikost">${[['mala', 'Malá'], ['stredni', 'Střední'], ['velka', 'Velká']].map(([v, t]) => `<option value="${v}" ${(h.velikost || 'stredni') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>${cislo('rok', 'Rok vydání', h, 0, 2100)}</div>
-      <div class="grid">${pole('kategorie', 'Kategorie (oddělené čárkou)', h)}${pole('autor', 'Autor', h)}${pole('vydavatel', 'Vydavatel', h)}${pole('jazyk', 'Jazyk', h)}</div>
+      <div class="grid">${pole('kategorie', 'Kategorie (oddělené čárkou)', h)}${pole('autor', 'Autor', h)}${pole('vydavatel', 'Vydavatel', h)}${pole('jazyk', 'Jazyk', h)}${pole('misto', 'Kde je (police, sloupec)', h)}</div>
       <label>Popis<textarea id="u-popis" rows="4">${esc(h.popis)}</textarea></label>
       <label>Rozšíření (každé na řádek)<textarea id="u-rozsireni" rows="2">${esc((h.rozsireni || []).join('\n'))}</textarea></label>
       <label>Poznámka (uvidí ji každý)<textarea id="u-poznamka" rows="2">${esc(h.poznamka)}</textarea></label>
@@ -85,7 +85,7 @@
     };
     $('u-form').onsubmit = e => { e.preventDefault(); proved(async () => {
       const v = i => $('u-' + i).value.trim(), z = {};
-      for (const i of ['nazev', 'original', 'velikost', 'autor', 'vydavatel', 'jazyk', 'popis', 'poznamka', 'pravidla', 'odkaz']) z[i] = v(i);
+      for (const i of ['nazev', 'original', 'velikost', 'autor', 'vydavatel', 'jazyk', 'misto', 'popis', 'poznamka', 'pravidla', 'odkaz']) z[i] = v(i);
       for (const i of ['hraciOd', 'hraciDo', 'casOd', 'casDo', 'vek', 'narocnost', 'hodnoceni', 'rok']) z[i] = v(i) ? +v(i) : '';
       if (z.hraciOd && z.hraciDo && z.hraciOd > z.hraciDo) throw new Error('Hráčů od je víc než hráčů do.');
       if (z.casOd && z.casDo && z.casOd > z.casDo) throw new Error('Minut od je víc než minut do.');

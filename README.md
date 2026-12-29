@@ -16,7 +16,7 @@ Povinné: `id` (malá písmena, číslice, pomlčky, neměnit – je v odkazech)
 
 Nepovinné: `original`, `hraciOd`, `hraciDo` (99 = bez horní hranice), `nejlepsi` [čísla], `casOd`, `casDo` (minuty), `vek`,
 `narocnost` 1–5, `hodnoceni` 1–10, `velikost` (`mala`, `stredni`, `velka`), `kategorie` [texty], `autor`,
-`vydavatel`, `rok`, `jazyk`, `popis`, `rozsireni` [texty], `poznamka`, `pravidla` a `odkaz` (https),
+`vydavatel`, `rok`, `jazyk`, `misto` (kde hra leží, např. „Velká police, 2. sloupec zleva, 1. odspodu“), `popis`, `rozsireni` [texty], `poznamka`, `pravidla` a `odkaz` (https),
 `foto` (`fotky/…jpg`), `barva` 1–10 (krabice bez fotky), `pujceno` true,
 `prani` true (hra na seznamu přání, zatím ji nemáme, nepočítá se do sbírky), `pridano` RRRR-MM-DD.
 

@@ -74,9 +74,9 @@ function mapa() {
 }
 const karty = () => `<div class="cards">${videt.map(h => `<button class="card" data-id="${esc(h.id)}">${obal(h)}<h3>${esc(h.nazev)}</h3>
   <p>${[lidi(h), cas(h) && cas(h) + ' min', h.vek && `od ${+h.vek} let`].filter(Boolean).map(esc).join(', ')}</p>${h.pujceno ? '<span class="tag">Půjčeno</span>' : ''}</button>`).join('')}</div>`;
-const seznam = () => `<table><thead><tr><th>Hra</th><th>Hráči</th><th>Minut</th><th class="opt">Věk</th><th class="opt">Náročnost</th><th class="opt">Kategorie</th></tr></thead>
+const seznam = () => `<table><thead><tr><th>Hra</th><th>Hráči</th><th>Minut</th><th class="opt">Věk</th><th class="opt">Náročnost</th><th class="opt">Kategorie</th><th class="opt kde">Kde je</th></tr></thead>
   <tbody>${videt.map(h => `<tr data-id="${esc(h.id)}"><td><button data-id="${esc(h.id)}">${esc(h.nazev)}</button>${h.pujceno ? ' <span class="tag">Půjčeno</span>' : ''}</td><td class="num">${esc(hraci(h))}</td><td class="num">${esc(cas(h))}</td>
-  <td class="opt">${h.vek ? +h.vek + '+' : ''}</td><td class="opt">${pipy(h.narocnost)}</td><td class="opt">${esc((h.kategorie || []).join(', '))}</td></tr>`).join('')}</tbody></table>`;
+  <td class="opt">${h.vek ? +h.vek + '+' : ''}</td><td class="opt">${pipy(h.narocnost)}</td><td class="opt">${esc((h.kategorie || []).join(', '))}</td><td class="opt kde">${esc(h.misto)}</td></tr>`).join('')}</tbody></table>`;
 
 // Přání: odkaz a poznámka jsou vidět rovnou, ať se podle seznamu dá vybírat dárek.
 const prani = () => `<div class="prani">${videt.map(h => `<article data-id="${esc(h.id)}">${obal(h)}<div><button data-id="${esc(h.id)}"><h3>${esc(h.nazev)}</h3></button>
@@ -111,7 +111,7 @@ function detail(id) {
   const d = $('detail'), h = hry.find(x => x.id === id);
   if (!h) { if (d.open) d.close(); return; }
   const max = h.hraciDo >= 99 ? 8 : Math.max(6, Math.min(12, h.hraciDo || 0)), i = videt.indexOf(h);
-  const radky = [['Délka hry', cas(h) && cas(h) + ' minut'], ['Věk', h.vek && `od ${h.vek} let`], ['Naše hodnocení', h.hodnoceni && `${h.hodnoceni} z 10`],
+  const radky = [['Délka hry', cas(h) && cas(h) + ' minut'], ['Věk', h.vek && `od ${h.vek} let`], ['Kde je', h.misto], ['Naše hodnocení', h.hodnoceni && `${h.hodnoceni} z 10`],
     ['Autor', h.autor], ['Vydavatel', h.vydavatel], ['Rok vydání', h.rok], ['Jazyk', h.jazyk], ['Kategorie', (h.kategorie || []).join(', ')]].filter(r => r[1]);
   const odkazy = [['Pravidla', web(h.pravidla)], ['Víc o hře', web(h.odkaz)]].filter(o => o[1]);
   d.innerHTML = `<div class="bar"><button data-jdi="${esc(videt[i - 1]?.id)}" ${i > 0 ? '' : 'disabled'}>Předchozí</button><button data-jdi="${esc(videt[i + 1]?.id)}" ${i >= 0 && i < videt.length - 1 ? '' : 'disabled'}>Další</button>

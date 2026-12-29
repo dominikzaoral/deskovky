@@ -24,7 +24,8 @@
    "Roztříštěné ostrovy (2–5 hráčů)"
   ],
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 1. sloupec zleva, 1. odspodu (rozšíření 2. a 3.)"
  },
  {
   "id": "azul",
@@ -47,7 +48,8 @@
   "rok": 2017,
   "barva": 7,
   "popis": "Obkládáte zeď paláce barevnými dlaždicemi a hlídáte, aby vám žádná nepřebyla.",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 1. sloupec zleva, 4. odspodu"
  },
  {
   "id": "city-blox",
@@ -67,7 +69,8 @@
   "rok": 2019,
   "barva": 4,
   "popis": "Ze stavebnicových kostek stavíte dům, školu a obchod. Kdo má svůj blok první, vyhrává, události ale umí plány překazit.",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 4. sloupec zleva, 4. odspodu"
  },
  {
   "id": "karak",
@@ -89,7 +92,8 @@
   "barva": 5,
   "popis": "Hrdinové prozkoumávají podzemí, bojují s příšerami, vylepšují výbavu a hledají poklady pod dračím dohledem.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 5. sloupec zleva, 4. odspodu"
  },
  {
   "id": "karak-ii",
@@ -111,7 +115,8 @@
   "barva": 9,
   "popis": "Samostatné pokračování Karaku s novými hrdiny a větším prostorem pro taktiku.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 5. sloupec zleva, 3. odspodu"
  },
  {
   "id": "ex-libris",
@@ -132,7 +137,8 @@
   "barva": 5,
   "popis": "Sháníte vzácné knihy do své knihovny a rovnáte je do regálů podle abecedy dřív, než přijde inspektor.",
   "pridano": "2026-12-29",
-  "hodnoceni": 6
+  "hodnoceni": 6,
+  "misto": "Velká police, 2. sloupec zleva, 4. odspodu"
  },
  {
   "id": "harry-potter-boj-o-bradavice",
@@ -153,7 +159,8 @@
   "barva": 6,
   "popis": "Společně bráníte Bradavice před padouchy a postupně si vylepšujete balíček karet. Sedm částí odpovídá sedmi ročníkům.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 3. sloupec zleva, 1. odspodu"
  },
  {
   "id": "hrdinove-bez-zaruky",
@@ -176,7 +183,8 @@
   "barva": 8,
   "popis": "Čtyři hrdinové loupí v obchodním domě. Každý hráč ovládá jen některé pohyby, běží čas a nesmí se mluvit.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 2. sloupec zleva, 3. odspodu"
  },
  {
   "id": "turing-machine",
@@ -197,7 +205,8 @@
   "barva": 4,
   "popis": "Pokládáte otázky papírovému počítači z děrných karet a snažíte se jako první odvodit trojmístný kód.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 4. sloupec zleva, 1. odspodu"
  },
  {
   "id": "cold-case-smrtici-pribeh",
@@ -218,7 +227,8 @@
   "barva": 7,
   "popis": "Pročítáte spis odloženého případu, výslechy a fotografie a zjišťujete, kdo vraždil. Každý případ jde vyřešit jen jednou.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 4. sloupec zleva, 3. odspodu"
  },
  {
   "id": "dixit-disney-edice",
@@ -244,7 +254,8 @@
   "rok": 2023,
   "barva": 2,
   "popis": "Vypravěč popíše ilustraci a ostatní hádají, která karta je jeho. Tady s motivy z filmů Disney a Pixar.",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 5. sloupec zleva, 2. odspodu"
  },
  {
   "id": "dixit-journey",
@@ -270,7 +281,8 @@
   "barva": 2,
   "popis": "Vypravěč popíše snovou ilustraci a ostatní hádají, která karta je jeho. Samostatná hra se svou sadou obrázků.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 5. sloupec zleva, 1. odspodu"
  },
  {
   "id": "roborally",
@@ -291,7 +303,8 @@
   "rok": 1994,
   "barva": 3,
   "popis": "Všichni najednou naprogramují kartami pohyb svého robota a pak se dívají, jak se plány v továrně srážejí.",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 6. sloupec zleva, 4. odspodu"
  },
  {
   "id": "hrdina-v-kostce",
@@ -313,7 +326,8 @@
   "barva": 9,
   "popis": "Z barevných kostek skládáte vlastnosti svého fantasy hrdiny, vybíráte mu povolání, minulost a vybavení.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 2. sloupec zleva, 2. odspodu"
  },
  {
   "id": "mage-knight",
@@ -340,7 +354,8 @@
   "barva": 6,
   "popis": "Mocný rytíř mág dobývá hrady, věže a města. Náročná hra o tom, jak z karet v ruce vytěžit co nejvíc.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 2. sloupec zleva, 1. odspodu"
  },
  {
   "id": "magicti-atleti",
@@ -363,7 +378,8 @@
   "barva": 1,
   "popis": "Bláznivý závod postav, z nichž každá svou schopností porušuje pravidla jinak. Rozhodne součet čtyř závodů.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 5. sloupec zleva, 5. odspodu"
  },
  {
   "id": "mikromakro-mesto-zlocinu",
@@ -386,7 +402,8 @@
   "barva": 8,
   "popis": "Na obří kreslené mapě města hledáte s lupou stopy a skládáte, jak se zločiny odehrály.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 7. sloupec zleva, 2. odspodu"
  },
  {
   "id": "7-divu-sveta",
@@ -411,7 +428,8 @@
   "rok": 2010,
   "barva": 3,
   "popis": "Tři věky vybíráte karty z kolujících balíčků a budujete svůj starověký div.",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 6. sloupec zleva, 3. odspodu"
  },
  {
   "id": "aargh-tect",
@@ -433,7 +451,8 @@
   "barva": 9,
   "popis": "Pravěký architekt smí stavbu popsat jen skřeky a posunky, dělníci staví a za chyby dostávají nafukovacím kyjem.",
   "jazyk": "Němčina",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 6. sloupec zleva, 2. odspodu"
  },
  {
   "id": "charterstone",
@@ -455,7 +474,8 @@
   "barva": 8,
   "popis": "Společně zakládáte vesnici, která se během dvanáctidílné kampaně trvale mění samolepkami a novými pravidly.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 6. sloupec zleva, 1. odspodu"
  },
  {
   "id": "rummikub-classic",
@@ -476,7 +496,8 @@
   "vydavatel": "Piatnik",
   "barva": 2,
   "popis": "Vykládáte skupiny a postupky číselných kamenů a přeskládáváte to, co už na stole leží.",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 4. sloupec zleva, 2. odspodu"
  },
  {
   "id": "evropa-otazky-a-odpovedi",
@@ -495,7 +516,8 @@
   "barva": 4,
   "popis": "Kvíz o evropských zemích, jejich historii, zajímavostech a lidech.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 3. sloupec zleva, 4. odspodu"
  },
  {
   "id": "na-lovu",
@@ -515,7 +537,8 @@
   "barva": 1,
   "popis": "Desková podoba televizní soutěže: tým odpovídá na otázky a snaží se s výhrou utéct lovci.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 3. sloupec zleva, 3. odspodu"
  },
  {
   "id": "desitka-cesko",
@@ -538,7 +561,8 @@
   "barva": 8,
   "popis": "Ke každé otázce patří deset odpovědí. Hráči postupně vybírají a každý se rozhoduje, kdy přestat riskovat. Otázky jsou o Česku.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 3. sloupec zleva, 5. odspodu"
  },
  {
   "id": "znate-cesko",
@@ -557,7 +581,8 @@
   "barva": 8,
   "popis": "Kvíz o české historii, místech, kultuře a osobnostech.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 3. sloupec zleva, 2. odspodu"
  },
  {
   "id": "codenames",
@@ -583,7 +608,8 @@
   "rok": 2015,
   "barva": 10,
   "popis": "Dva týmy hledají své agenty podle jednoslovných nápověd. Česky známé jako Krycí jména.",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 7. sloupec zleva, 3. odspodu"
  },
  {
   "id": "kryci-jmena-duet",
@@ -609,7 +635,8 @@
   "barva": 4,
   "popis": "Krycí jména pro dva. Navzájem si napovídáte a společně hledáte všechny agenty dřív, než dojde čas.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 7. sloupec zleva, 4. odspodu"
  },
  {
   "id": "lotos",
@@ -632,7 +659,8 @@
   "barva": 10,
   "popis": "Z karet okvětních lístků skládáte na stole květiny a soupeříte o to, kdo na nich má navrch.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 7. sloupec zleva, 5. odspodu"
  },
  {
   "id": "fantom",
@@ -654,7 +682,8 @@
   "barva": 9,
   "popis": "Fantom utíká Prahou a jen občas ukáže, kde je. Detektivové se domlouvají a snaží se ho dopadnout.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 7. sloupec zleva, 1. odspodu"
  },
  {
   "id": "hra-o-truny-spiknuti",
@@ -676,7 +705,8 @@
   "barva": 8,
   "popis": "Rody ze Západozemí skládají rady z postav, uzavírají spojenectví se sousedy a pletichaří o vliv.",
   "jazyk": "Čeština",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 7. sloupec zleva, 6. odspodu"
  },
  {
   "id": "pic-pirate",
@@ -696,7 +726,8 @@
   "vydavatel": "Tomy",
   "barva": 7,
   "popis": "Do sudu se zapichují meče a čeká se, při kterém pirát vyskočí.",
-  "pridano": "2026-12-29"
+  "pridano": "2026-12-29",
+  "misto": "Velká police, 4. sloupec zleva, 5. odspodu"
  },
  {
   "id": "equilibrix-connect",
