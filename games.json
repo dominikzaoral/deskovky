@@ -1,1 +1,700 @@
-[]
+[
+ {
+  "id": "bestie",
+  "nazev": "Bestie",
+  "original": "Beast",
+  "hraciOd": 2,
+  "hraciDo": 4,
+  "casOd": 60,
+  "casDo": 120,
+  "vek": 14,
+  "narocnost": 4,
+  "velikost": "velka",
+  "kategorie": [
+   "Strategická",
+   "Skrytý pohyb"
+  ],
+  "autor": "Aron Midhall, Elon Midhall, Assar Pettersson",
+  "vydavatel": "TLAMA games",
+  "rok": 2023,
+  "barva": 9,
+  "popis": "Jeden hráč je bestie, která se skrytě pohybuje krajinou, ostatní jsou lovci a musí ji společně vystopovat.",
+  "rozsireni": [
+   "Velký lov (4 hráči)",
+   "Roztříštěné ostrovy (2–5 hráčů)"
+  ],
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "azul",
+  "nazev": "Azul",
+  "hraciOd": 2,
+  "hraciDo": 4,
+  "nejlepsi": [
+   2
+  ],
+  "casOd": 30,
+  "casDo": 45,
+  "vek": 8,
+  "narocnost": 2,
+  "velikost": "stredni",
+  "kategorie": [
+   "Rodinná",
+   "Abstraktní"
+  ],
+  "autor": "Michael Kiesling",
+  "rok": 2017,
+  "barva": 7,
+  "popis": "Obkládáte zeď paláce barevnými dlaždicemi a hlídáte, aby vám žádná nepřebyla.",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "city-blox",
+  "nazev": "City Blox",
+  "hraciOd": 2,
+  "hraciDo": 4,
+  "casOd": 15,
+  "casDo": 20,
+  "vek": 6,
+  "narocnost": 1,
+  "velikost": "stredni",
+  "kategorie": [
+   "Dětská",
+   "Rodinná"
+  ],
+  "vydavatel": "Dino",
+  "rok": 2019,
+  "barva": 4,
+  "popis": "Ze stavebnicových kostek stavíte dům, školu a obchod. Kdo má svůj blok první, vyhrává, události ale umí plány překazit.",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "karak",
+  "nazev": "Karak",
+  "hraciOd": 2,
+  "hraciDo": 5,
+  "casOd": 45,
+  "casDo": 45,
+  "vek": 7,
+  "narocnost": 2,
+  "velikost": "stredni",
+  "kategorie": [
+   "Rodinná",
+   "Dobrodružná"
+  ],
+  "autor": "Petr Mikša",
+  "vydavatel": "Albi",
+  "rok": 2017,
+  "barva": 5,
+  "popis": "Hrdinové prozkoumávají podzemí, bojují s příšerami, vylepšují výbavu a hledají poklady pod dračím dohledem.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "karak-ii",
+  "nazev": "Karak II",
+  "hraciOd": 2,
+  "hraciDo": 5,
+  "casOd": 45,
+  "casDo": 90,
+  "vek": 10,
+  "narocnost": 3,
+  "velikost": "stredni",
+  "kategorie": [
+   "Rodinná",
+   "Dobrodružná"
+  ],
+  "autor": "Petr Mikša",
+  "vydavatel": "Albi",
+  "rok": 2023,
+  "barva": 9,
+  "popis": "Samostatné pokračování Karaku s novými hrdiny a větším prostorem pro taktiku.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "ex-libris",
+  "nazev": "Ex Libris",
+  "hraciOd": 1,
+  "hraciDo": 4,
+  "casOd": 30,
+  "casDo": 60,
+  "vek": 12,
+  "narocnost": 3,
+  "velikost": "stredni",
+  "kategorie": [
+   "Strategická"
+  ],
+  "autor": "Adam P. McIver",
+  "vydavatel": "Renegade Game Studios",
+  "rok": 2017,
+  "barva": 5,
+  "popis": "Sháníte vzácné knihy do své knihovny a rovnáte je do regálů podle abecedy dřív, než přijde inspektor.",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "harry-potter-boj-o-bradavice",
+  "nazev": "Harry Potter: Boj o Bradavice",
+  "original": "Harry Potter: Hogwarts Battle",
+  "hraciOd": 2,
+  "hraciDo": 4,
+  "casOd": 30,
+  "casDo": 60,
+  "vek": 11,
+  "narocnost": 2,
+  "velikost": "velka",
+  "kategorie": [
+   "Kooperativní",
+   "Karetní"
+  ],
+  "rok": 2016,
+  "barva": 6,
+  "popis": "Společně bráníte Bradavice před padouchy a postupně si vylepšujete balíček karet. Sedm částí odpovídá sedmi ročníkům.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "hrdinove-bez-zaruky",
+  "nazev": "Hrdinové bez záruky",
+  "original": "Magic Maze",
+  "hraciOd": 1,
+  "hraciDo": 8,
+  "casOd": 15,
+  "casDo": 15,
+  "vek": 8,
+  "narocnost": 2,
+  "velikost": "stredni",
+  "kategorie": [
+   "Kooperativní",
+   "Na čas"
+  ],
+  "autor": "Kasper Lapp",
+  "vydavatel": "REXhry",
+  "rok": 2017,
+  "barva": 8,
+  "popis": "Čtyři hrdinové loupí v obchodním domě. Každý hráč ovládá jen některé pohyby, běží čas a nesmí se mluvit.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "turing-machine",
+  "nazev": "Turing Machine",
+  "hraciOd": 1,
+  "hraciDo": 4,
+  "casOd": 20,
+  "casDo": 20,
+  "vek": 14,
+  "narocnost": 3,
+  "velikost": "stredni",
+  "kategorie": [
+   "Logická"
+  ],
+  "autor": "Fabien Gridel, Yoann Levet",
+  "vydavatel": "MINDOK",
+  "rok": 2022,
+  "barva": 4,
+  "popis": "Pokládáte otázky papírovému počítači z děrných karet a snažíte se jako první odvodit trojmístný kód.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "cold-case-smrtici-pribeh",
+  "nazev": "Cold Case: Smrtící příběh",
+  "original": "Cold Case: A Story to Die For",
+  "hraciOd": 1,
+  "hraciDo": 4,
+  "casOd": 60,
+  "casDo": 60,
+  "vek": 14,
+  "narocnost": 2,
+  "velikost": "mala",
+  "kategorie": [
+   "Detektivní",
+   "Kooperativní"
+  ],
+  "vydavatel": "ThinkFun",
+  "barva": 7,
+  "popis": "Pročítáte spis odloženého případu, výslechy a fotografie a zjišťujete, kdo vraždil. Každý případ jde vyřešit jen jednou.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "dixit-disney-edice",
+  "nazev": "Dixit: Disney edice",
+  "original": "Dixit: Disney Edition",
+  "hraciOd": 3,
+  "hraciDo": 6,
+  "nejlepsi": [
+   5,
+   6
+  ],
+  "casOd": 30,
+  "casDo": 30,
+  "vek": 8,
+  "narocnost": 1,
+  "velikost": "stredni",
+  "kategorie": [
+   "Párty",
+   "Rodinná"
+  ],
+  "autor": "Jean-Louis Roubira",
+  "vydavatel": "Libellud, Blackfire",
+  "rok": 2023,
+  "barva": 2,
+  "popis": "Vypravěč popíše ilustraci a ostatní hádají, která karta je jeho. Tady s motivy z filmů Disney a Pixar.",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "dixit-journey",
+  "nazev": "Dixit Journey",
+  "hraciOd": 3,
+  "hraciDo": 6,
+  "nejlepsi": [
+   5,
+   6
+  ],
+  "casOd": 30,
+  "casDo": 30,
+  "vek": 8,
+  "narocnost": 1,
+  "velikost": "stredni",
+  "kategorie": [
+   "Párty",
+   "Rodinná"
+  ],
+  "autor": "Jean-Louis Roubira",
+  "vydavatel": "Libellud",
+  "rok": 2012,
+  "barva": 2,
+  "popis": "Vypravěč popíše snovou ilustraci a ostatní hádají, která karta je jeho. Samostatná hra se svou sadou obrázků.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "roborally",
+  "nazev": "RoboRally",
+  "hraciOd": 2,
+  "hraciDo": 6,
+  "casOd": 45,
+  "casDo": 120,
+  "vek": 12,
+  "narocnost": 3,
+  "velikost": "velka",
+  "kategorie": [
+   "Strategická",
+   "Závodní"
+  ],
+  "autor": "Richard Garfield",
+  "vydavatel": "Avalon Hill (Hasbro)",
+  "rok": 1994,
+  "barva": 3,
+  "popis": "Všichni najednou naprogramují kartami pohyb svého robota a pak se dívají, jak se plány v továrně srážejí.",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "hrdina-v-kostce",
+  "nazev": "Hrdina v kostce",
+  "original": "Roll Player",
+  "hraciOd": 1,
+  "hraciDo": 4,
+  "casOd": 60,
+  "casDo": 90,
+  "vek": 10,
+  "narocnost": 3,
+  "velikost": "stredni",
+  "kategorie": [
+   "Strategická",
+   "Kostková"
+  ],
+  "autor": "Keith Matejka",
+  "rok": 2016,
+  "barva": 9,
+  "popis": "Z barevných kostek skládáte vlastnosti svého fantasy hrdiny, vybíráte mu povolání, minulost a vybavení.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "mage-knight",
+  "nazev": "Mage Knight",
+  "original": "Mage Knight Board Game",
+  "hraciOd": 1,
+  "hraciDo": 4,
+  "nejlepsi": [
+   1,
+   2
+  ],
+  "casOd": 60,
+  "casDo": 240,
+  "vek": 12,
+  "narocnost": 5,
+  "velikost": "velka",
+  "kategorie": [
+   "Strategická",
+   "Dobrodružná"
+  ],
+  "autor": "Vlaada Chvátil",
+  "vydavatel": "REXhry",
+  "rok": 2011,
+  "barva": 6,
+  "popis": "Mocný rytíř mág dobývá hrady, věže a města. Náročná hra o tom, jak z karet v ruce vytěžit co nejvíc.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "magicti-atleti",
+  "nazev": "Magičtí atleti",
+  "original": "Magical Athlete",
+  "hraciOd": 2,
+  "hraciDo": 6,
+  "casOd": 30,
+  "casDo": 30,
+  "vek": 6,
+  "narocnost": 1,
+  "velikost": "velka",
+  "kategorie": [
+   "Párty",
+   "Rodinná",
+   "Závodní"
+  ],
+  "autor": "Richard Garfield, Takashi Ishida",
+  "rok": 2025,
+  "barva": 1,
+  "popis": "Bláznivý závod postav, z nichž každá svou schopností porušuje pravidla jinak. Rozhodne součet čtyř závodů.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "mikromakro-mesto-zlocinu",
+  "nazev": "MikroMakro: Město zločinu",
+  "original": "MicroMacro: Crime City",
+  "hraciOd": 1,
+  "hraciDo": 4,
+  "casOd": 15,
+  "casDo": 45,
+  "vek": 10,
+  "narocnost": 1,
+  "velikost": "mala",
+  "kategorie": [
+   "Detektivní",
+   "Kooperativní"
+  ],
+  "autor": "Johannes Sich",
+  "vydavatel": "MINDOK",
+  "rok": 2020,
+  "barva": 8,
+  "popis": "Na obří kreslené mapě města hledáte s lupou stopy a skládáte, jak se zločiny odehrály.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "7-divu-sveta",
+  "nazev": "7 divů světa",
+  "original": "7 Wonders",
+  "hraciOd": 2,
+  "hraciDo": 7,
+  "nejlepsi": [
+   4,
+   5
+  ],
+  "casOd": 30,
+  "casDo": 30,
+  "vek": 10,
+  "narocnost": 2,
+  "velikost": "velka",
+  "kategorie": [
+   "Strategická",
+   "Karetní"
+  ],
+  "autor": "Antoine Bauza",
+  "rok": 2010,
+  "barva": 3,
+  "popis": "Tři věky vybíráte karty z kolujících balíčků a budujete svůj starověký div.",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "aargh-tect",
+  "nazev": "Aargh!Tect",
+  "hraciOd": 2,
+  "hraciDo": 8,
+  "casOd": 45,
+  "casDo": 45,
+  "vek": 8,
+  "narocnost": 1,
+  "velikost": "velka",
+  "kategorie": [
+   "Párty",
+   "Týmová"
+  ],
+  "autor": "Walter Obert",
+  "vydavatel": "Heidelberger Spieleverlag",
+  "rok": 2009,
+  "barva": 9,
+  "popis": "Pravěký architekt smí stavbu popsat jen skřeky a posunky, dělníci staví a za chyby dostávají nafukovacím kyjem.",
+  "jazyk": "Němčina",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "charterstone",
+  "nazev": "Charterstone",
+  "hraciOd": 1,
+  "hraciDo": 6,
+  "casOd": 60,
+  "casDo": 60,
+  "vek": 14,
+  "narocnost": 3,
+  "velikost": "velka",
+  "kategorie": [
+   "Strategická",
+   "S příběhem"
+  ],
+  "autor": "Jamey Stegmaier",
+  "vydavatel": "Albi",
+  "rok": 2017,
+  "barva": 8,
+  "popis": "Společně zakládáte vesnici, která se během dvanáctidílné kampaně trvale mění samolepkami a novými pravidly.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "rummikub-classic",
+  "nazev": "Rummikub Classic",
+  "original": "Rummikub",
+  "hraciOd": 2,
+  "hraciDo": 4,
+  "casOd": 20,
+  "casDo": 20,
+  "vek": 7,
+  "narocnost": 2,
+  "velikost": "stredni",
+  "kategorie": [
+   "Rodinná",
+   "Abstraktní"
+  ],
+  "autor": "Ephraim Hertzano",
+  "vydavatel": "Piatnik",
+  "barva": 2,
+  "popis": "Vykládáte skupiny a postupky číselných kamenů a přeskládáváte to, co už na stole leží.",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "evropa-otazky-a-odpovedi",
+  "nazev": "Evropa: Otázky a odpovědi",
+  "hraciOd": 2,
+  "hraciDo": 6,
+  "casOd": 45,
+  "casDo": 45,
+  "vek": 12,
+  "narocnost": 2,
+  "velikost": "stredni",
+  "kategorie": [
+   "Vědomostní"
+  ],
+  "vydavatel": "Albi",
+  "barva": 4,
+  "popis": "Kvíz o evropských zemích, jejich historii, zajímavostech a lidech.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "na-lovu",
+  "nazev": "Na lovu",
+  "hraciOd": 3,
+  "hraciDo": 6,
+  "casOd": 30,
+  "casDo": 30,
+  "vek": 12,
+  "narocnost": 2,
+  "velikost": "stredni",
+  "kategorie": [
+   "Vědomostní",
+   "Týmová"
+  ],
+  "vydavatel": "Albi",
+  "barva": 1,
+  "popis": "Desková podoba televizní soutěže: tým odpovídá na otázky a snaží se s výhrou utéct lovci.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "desitka-cesko",
+  "nazev": "Desítka: Česko",
+  "original": "Smart10",
+  "hraciOd": 2,
+  "hraciDo": 8,
+  "casOd": 20,
+  "casDo": 20,
+  "vek": 10,
+  "narocnost": 1,
+  "velikost": "mala",
+  "kategorie": [
+   "Vědomostní",
+   "Párty"
+  ],
+  "autor": "Arno Steinwender, Christoph Reiser",
+  "vydavatel": "MINDOK",
+  "rok": 2019,
+  "barva": 8,
+  "popis": "Ke každé otázce patří deset odpovědí. Hráči postupně vybírají a každý se rozhoduje, kdy přestat riskovat. Otázky jsou o Česku.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "znate-cesko",
+  "nazev": "Znáte Česko?",
+  "hraciOd": 2,
+  "hraciDo": 6,
+  "casOd": 45,
+  "casDo": 45,
+  "vek": 12,
+  "narocnost": 2,
+  "velikost": "stredni",
+  "kategorie": [
+   "Vědomostní"
+  ],
+  "vydavatel": "Albi",
+  "barva": 8,
+  "popis": "Kvíz o české historii, místech, kultuře a osobnostech.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "codenames",
+  "nazev": "Codenames",
+  "hraciOd": 4,
+  "hraciDo": 8,
+  "nejlepsi": [
+   6,
+   8
+  ],
+  "casOd": 15,
+  "casDo": 15,
+  "vek": 10,
+  "narocnost": 1,
+  "velikost": "mala",
+  "kategorie": [
+   "Párty",
+   "Slovní",
+   "Týmová"
+  ],
+  "autor": "Vlaada Chvátil",
+  "vydavatel": "Czech Games Edition",
+  "rok": 2015,
+  "barva": 10,
+  "popis": "Dva týmy hledají své agenty podle jednoslovných nápověd. Česky známé jako Krycí jména.",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "kryci-jmena-duet",
+  "nazev": "Krycí jména: Duet",
+  "original": "Codenames: Duet",
+  "hraciOd": 2,
+  "hraciDo": 2,
+  "nejlepsi": [
+   2
+  ],
+  "casOd": 15,
+  "casDo": 30,
+  "vek": 11,
+  "narocnost": 1,
+  "velikost": "mala",
+  "kategorie": [
+   "Kooperativní",
+   "Slovní"
+  ],
+  "autor": "Vlaada Chvátil, Scot Eaton",
+  "vydavatel": "MINDOK",
+  "rok": 2017,
+  "barva": 4,
+  "popis": "Krycí jména pro dva. Navzájem si napovídáte a společně hledáte všechny agenty dřív, než dojde čas.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "lotos",
+  "nazev": "Lotos",
+  "original": "Lotus",
+  "hraciOd": 2,
+  "hraciDo": 4,
+  "casOd": 30,
+  "casDo": 30,
+  "vek": 8,
+  "narocnost": 2,
+  "velikost": "mala",
+  "kategorie": [
+   "Karetní",
+   "Rodinná"
+  ],
+  "autor": "Jordan Goddard, Mandy Goddard",
+  "vydavatel": "REXhry",
+  "rok": 2016,
+  "barva": 10,
+  "popis": "Z karet okvětních lístků skládáte na stole květiny a soupeříte o to, kdo na nich má navrch.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "fantom",
+  "nazev": "Fantom",
+  "original": "Fantom staré Prahy",
+  "hraciOd": 2,
+  "hraciDo": 6,
+  "casOd": 45,
+  "casDo": 60,
+  "vek": 10,
+  "narocnost": 2,
+  "velikost": "stredni",
+  "kategorie": [
+   "Rodinná",
+   "Detektivní",
+   "Skrytý pohyb"
+  ],
+  "vydavatel": "Bonaparte",
+  "barva": 9,
+  "popis": "Fantom utíká Prahou a jen občas ukáže, kde je. Detektivové se domlouvají a snaží se ho dopadnout.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "hra-o-truny-spiknuti",
+  "nazev": "Hra o trůny: Spiknutí",
+  "original": "A Game of Thrones: B'Twixt",
+  "hraciOd": 3,
+  "hraciDo": 6,
+  "casOd": 60,
+  "casDo": 90,
+  "vek": 14,
+  "narocnost": 2,
+  "velikost": "mala",
+  "kategorie": [
+   "Karetní",
+   "Strategická"
+  ],
+  "vydavatel": "Fantasy Flight Games, Blackfire",
+  "rok": 2022,
+  "barva": 8,
+  "popis": "Rody ze Západozemí skládají rady z postav, uzavírají spojenectví se sousedy a pletichaří o vliv.",
+  "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "pic-pirate",
+  "nazev": "Pic Pirate!",
+  "original": "Pop-up Pirate",
+  "hraciOd": 2,
+  "hraciDo": 4,
+  "casOd": 5,
+  "casDo": 10,
+  "vek": 4,
+  "narocnost": 1,
+  "velikost": "velka",
+  "kategorie": [
+   "Dětská",
+   "Postřehová"
+  ],
+  "vydavatel": "Tomy",
+  "barva": 7,
+  "popis": "Do sudu se zapichují meče a čeká se, při kterém pirát vyskočí.",
+  "pridano": "2026-12-29"
+ }
+]
