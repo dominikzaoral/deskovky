@@ -74,9 +74,9 @@ function mapa() {
 }
 const karty = () => `<div class="cards">${videt.map(h => `<button class="card" data-id="${esc(h.id)}">${obal(h)}<h3>${esc(h.nazev)}</h3>
   <p>${[lidi(h), cas(h) && cas(h) + ' min', h.vek && `od ${+h.vek} let`].filter(Boolean).map(esc).join(', ')}</p>${h.pujceno ? '<span class="tag">Půjčeno</span>' : ''}</button>`).join('')}</div>`;
-const seznam = () => `<table><thead><tr><th>Hra</th><th>Hráči</th><th>Minut</th><th class="opt">Věk</th><th class="opt">Náročnost</th><th class="opt">Kategorie</th><th class="opt kde">Kde je</th></tr></thead>
+const seznam = () => `<table><thead><tr><th>Hra</th><th>Hráči</th><th>Minut</th><th class="opt">Věk</th><th class="opt">Náročnost</th><th class="opt">Kategorie</th></tr></thead>
   <tbody>${videt.map(h => `<tr data-id="${esc(h.id)}"><td><button data-id="${esc(h.id)}">${esc(h.nazev)}</button>${h.pujceno ? ' <span class="tag">Půjčeno</span>' : ''}</td><td class="num">${esc(hraci(h))}</td><td class="num">${esc(cas(h))}</td>
-  <td class="opt">${h.vek ? +h.vek + '+' : ''}</td><td class="opt">${pipy(h.narocnost)}</td><td class="opt">${esc((h.kategorie || []).join(', '))}</td><td class="opt kde">${esc(h.misto)}</td></tr>`).join('')}</tbody></table>`;
+  <td class="opt">${h.vek ? +h.vek + '+' : ''}</td><td class="opt">${pipy(h.narocnost)}</td><td class="opt">${esc((h.kategorie || []).join(', '))}</td></tr>`).join('')}</tbody></table>`;
 
 // Přání: odkaz a poznámka jsou vidět rovnou, ať se podle seznamu dá vybírat dárek.
 const prani = () => `<div class="prani">${videt.map(h => `<article data-id="${esc(h.id)}">${obal(h)}<div><button data-id="${esc(h.id)}"><h3>${esc(h.nazev)}</h3></button>
