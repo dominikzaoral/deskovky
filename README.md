@@ -14,7 +14,7 @@ Po změně `app.js`, `sprava.js` nebo `style.css` zvýšit `?v=` v `index.html`.
 ## Pole hry
 Povinné: `id` (malá písmena, číslice, pomlčky, neměnit – je v odkazech), `nazev`.
 
-Nepovinné: `original`, `hraciOd`, `hraciDo`, `nejlepsi` [čísla], `casOd`, `casDo` (minuty), `vek`,
+Nepovinné: `original`, `hraciOd`, `hraciDo` (99 = bez horní hranice), `nejlepsi` [čísla], `casOd`, `casDo` (minuty), `vek`,
 `narocnost` 1–5, `hodnoceni` 1–10, `velikost` (`mala`, `stredni`, `velka`), `kategorie` [texty], `autor`,
 `vydavatel`, `rok`, `jazyk`, `popis`, `rozsireni` [texty], `poznamka`, `pravidla` a `odkaz` (https),
 `foto` (`fotky/…jpg`), `barva` 1–10 (krabice bez fotky), `pujceno` true, `pridano` RRRR-MM-DD.

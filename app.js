@@ -24,7 +24,7 @@ const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.codePointAt(0)) >>
 const barva = h => FARBY[h.barva ? (h.barva - 1) % FARBY.length : hash(h.id) % FARBY.length] || FARBY[0];
 const styl = h => { const [c, f] = barva(h); return `--c:${c};--f:${f}`; };
 const rozsah = (a, b) => !a && !b ? '' : !b || a === b ? `${a || b}` : !a ? `do ${b}` : `${a}–${b}`;
-const hraci = h => rozsah(h.hraciOd, h.hraciDo);
+const hraci = h => h.hraciDo >= 99 ? `${h.hraciOd || 1}+` : rozsah(h.hraciOd, h.hraciDo);   // 99 = bez horní hranice
 const cas = h => rozsah(h.casOd, h.casDo);
 const her = n => `${n} ${n === 1 ? 'hra' : n > 1 && n < 5 ? 'hry' : 'her'}`;
 const lidi = h => { const t = hraci(h), n = h.hraciDo || h.hraciOd; return t && `${t} ${n === 1 ? 'hráč' : n < 5 ? 'hráči' : 'hráčů'}`; };
@@ -106,7 +106,7 @@ function nastavHry(data) {
 function detail(id) {
   const d = $('detail'), h = hry.find(x => x.id === id);
   if (!h) { if (d.open) d.close(); return; }
-  const max = Math.max(6, Math.min(12, h.hraciDo || 0)), i = videt.indexOf(h);
+  const max = h.hraciDo >= 99 ? 8 : Math.max(6, Math.min(12, h.hraciDo || 0)), i = videt.indexOf(h);
   const radky = [['Délka hry', cas(h) && cas(h) + ' minut'], ['Věk', h.vek && `od ${h.vek} let`], ['Naše hodnocení', h.hodnoceni && `${h.hodnoceni} z 10`],
     ['Autor', h.autor], ['Vydavatel', h.vydavatel], ['Rok vydání', h.rok], ['Jazyk', h.jazyk], ['Kategorie', (h.kategorie || []).join(', ')]].filter(r => r[1]);
   const odkazy = [['Pravidla', web(h.pravidla)], ['Víc o hře', web(h.odkaz)]].filter(o => o[1]);
@@ -115,7 +115,7 @@ function detail(id) {
   <div class="det"><div>${obal(h)}</div><div>
     <div><h2 id="d-nazev">${esc(h.nazev)}</h2>${h.original && h.original !== h.nazev ? `<p class="sub">${esc(h.original)}</p>` : ''}${h.pujceno ? '<p class="sub"><span class="tag">Teď je půjčená</span></p>' : ''}</div>
     ${h.popis ? `<p class="pre">${esc(h.popis)}</p>` : ''}
-    ${h.hraciOd || h.hraciDo ? `<div><h3>Počet hráčů</h3><div class="players">${Array.from({length: max}, (_, k) => k + 1).map(k => `<i class="${(h.nejlepsi || []).includes(k) ? 'best' : k >= (h.hraciOd || h.hraciDo) && k <= (h.hraciDo || h.hraciOd) ? 'on' : ''}">${k}</i>`).join('')}</div>${(h.nejlepsi || []).length ? `<p class="sub">Nejlepší v ${esc(h.nejlepsi.join(', '))}</p>` : ''}</div>` : ''}
+    ${h.hraciOd || h.hraciDo ? `<div><h3>Počet hráčů</h3><div class="players">${Array.from({length: max}, (_, k) => k + 1).map(k => `<i class="${(h.nejlepsi || []).includes(k) ? 'best' : k >= (h.hraciOd || h.hraciDo) && k <= (h.hraciDo || h.hraciOd) ? 'on' : ''}">${k}</i>`).join('')}</div>${h.hraciDo >= 99 ? '<p class="sub">I ve větším počtu</p>' : ''}${(h.nejlepsi || []).length ? `<p class="sub">Nejlepší v ${esc(h.nejlepsi.join(', '))}</p>` : ''}</div>` : ''}
     ${h.narocnost ? `<div><h3>Náročnost</h3>${pipy(h.narocnost)}</div>` : ''}
     <dl>${radky.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
     ${(h.rozsireni || []).length ? `<div><h3>Rozšíření</h3><ul>${h.rozsireni.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}

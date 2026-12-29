@@ -61,7 +61,7 @@
     const h = hry.find(x => x.id === id) || {}, nova = !h.id;
     u.innerHTML = `<form class="form" id="u-form"><h2 id="u-nadpis">${nova ? 'Nová hra' : esc(h.nazev)}</h2>
       <div class="grid">${pole('nazev', 'Název', h, 'text', 'required')}${pole('original', 'Původní název', h)}</div>
-      <div class="grid">${cislo('hraciOd', 'Hráčů od', h, 1, 99)}${cislo('hraciDo', 'Hráčů do', h, 1, 99)}${pole('nejlepsi', 'Nejlepší v (např. 3, 4)', h)}${cislo('casOd', 'Minut od', h, 1, 9999)}${cislo('casDo', 'Minut do', h, 1, 9999)}${cislo('vek', 'Věk od', h, 1, 99)}</div>
+      <div class="grid">${cislo('hraciOd', 'Hráčů od', h, 1, 99)}${cislo('hraciDo', 'Hráčů do (99 = a víc)', h, 1, 99)}${pole('nejlepsi', 'Nejlepší v (např. 3, 4)', h)}${cislo('casOd', 'Minut od', h, 1, 9999)}${cislo('casDo', 'Minut do', h, 1, 9999)}${cislo('vek', 'Věk od', h, 1, 99)}</div>
       <div class="grid"><label>Náročnost<select id="u-narocnost"><option value="">Neuvedeno</option>${['Velmi snadná', 'Snadná', 'Střední', 'Náročná', 'Velmi náročná'].map((t, i) => `<option value="${i + 1}" ${h.narocnost === i + 1 ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       ${cislo('hodnoceni', 'Hodnocení 1–10', h, 1, 10)}<label>Velikost krabice<select id="u-velikost">${[['mala', 'Malá'], ['stredni', 'Střední'], ['velka', 'Velká']].map(([v, t]) => `<option value="${v}" ${(h.velikost || 'stredni') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>${cislo('rok', 'Rok vydání', h, 0, 2100)}</div>
       <div class="grid">${pole('kategorie', 'Kategorie (oddělené čárkou)', h)}${pole('autor', 'Autor', h)}${pole('vydavatel', 'Vydavatel', h)}${pole('jazyk', 'Jazyk', h)}</div>
