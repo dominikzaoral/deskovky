@@ -805,7 +805,7 @@
  },
  {
   "id": "iq-fitness",
-  "nazev": "IQ Fitness",
+  "nazev": "IQ Fitness: Šifry",
   "hraciOd": 1,
   "hraciDo": 1,
   "casOd": 5,
@@ -818,7 +818,7 @@
   ],
   "vydavatel": "Albi",
   "barva": 9,
-  "popis": "Sada karet s úlohami na procvičení mozku pro jednoho.",
+  "popis": "Sada karet se šiframi k luštění pro jednoho.",
   "jazyk": "Čeština",
   "pridano": "2026-12-29"
  },
@@ -1001,6 +1001,8 @@
   "nazev": "Vědomostní pexeso: Světová nej",
   "hraciOd": 2,
   "hraciDo": 99,
+  "casOd": 10,
+  "casDo": 10,
   "vek": 10,
   "narocnost": 1,
   "velikost": "mala",
@@ -1130,6 +1132,8 @@
   "original": "Rubik's Cube",
   "hraciOd": 1,
   "hraciDo": 1,
+  "casOd": 2,
+  "casDo": 2,
   "narocnost": 4,
   "velikost": "mala",
   "kategorie": [
@@ -1276,6 +1280,8 @@
   "nazev": "Perplexus Epic",
   "hraciOd": 1,
   "hraciDo": 1,
+  "casOd": 30,
+  "casDo": 30,
   "narocnost": 4,
   "velikost": "velka",
   "kategorie": [
@@ -1292,6 +1298,8 @@
   "nazev": "Žabky",
   "hraciOd": 2,
   "hraciDo": 2,
+  "casOd": 15,
+  "casDo": 15,
   "vek": 6,
   "narocnost": 2,
   "velikost": "stredni",
@@ -1326,6 +1334,7 @@
   "rok": 2016,
   "barva": 3,
   "popis": "Úniková hra v krabici: luštíte hádanky a hledáte cestu z hrobky. Materiál se při hře ničí, takže jde zahrát jen jednou.",
+  "poznamka": "Ještě nehraná.",
   "jazyk": "Čeština",
   "pridano": "2026-12-29"
  },
@@ -1401,6 +1410,8 @@
   "original": "Honey Combine: Dragonic",
   "hraciOd": 2,
   "hraciDo": 4,
+  "casOd": 15,
+  "casDo": 15,
   "narocnost": 1,
   "velikost": "mala",
   "kategorie": [
@@ -1463,6 +1474,8 @@
   "nazev": "Kvído: Bingo na výlety",
   "hraciOd": 1,
   "hraciDo": 99,
+  "casOd": 30,
+  "casDo": 30,
   "vek": 4,
   "narocnost": 1,
   "velikost": "mala",
@@ -1475,6 +1488,37 @@
   "barva": 4,
   "popis": "Venkovní postřehovka v plechovce: na procházce hledáte v přírodě věci ze své karty.",
   "jazyk": "Čeština",
+  "pridano": "2026-12-29"
+ },
+ {
+  "id": "dixit-mix",
+  "nazev": "Dixit mix",
+  "hraciOd": 3,
+  "hraciDo": 6,
+  "nejlepsi": [
+   5,
+   6
+  ],
+  "casOd": 30,
+  "casDo": 30,
+  "vek": 8,
+  "narocnost": 1,
+  "velikost": "mala",
+  "kategorie": [
+   "Párty",
+   "Rodinná"
+  ],
+  "autor": "Jean-Louis Roubira",
+  "vydavatel": "Libellud",
+  "barva": 4,
+  "popis": "Pytlík karet namíchaných z pěti rozšíření Dixitu. Hodí se jako zásoba nových obrázků ke kterémukoli Dixitu.",
+  "rozsireni": [
+   "Dixit 3: Journey",
+   "Dixit 5: Daydreams",
+   "Dixit 7: Revelations",
+   "Dixit 8: Harmonies",
+   "Dixit 10: Mirrors"
+  ],
   "pridano": "2026-12-29"
  }
 ]
