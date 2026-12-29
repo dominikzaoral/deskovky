@@ -1,6 +1,6 @@
 # Naše deskovky
 
-Online katalog deskových her: police, mapa večera (čas × náročnost), karty, seznam, podrobnosti ke hře, filtry a losování.
+Online katalog deskových her: police, mapa večera (čas × náročnost), karty, seznam, přání, podrobnosti ke hře, filtry a losování.
 Statická stránka na GitHub Pages, bez serveru a bez sestavování.
 
 ## Soubory
@@ -17,10 +17,12 @@ Povinné: `id` (malá písmena, číslice, pomlčky, neměnit – je v odkazech)
 Nepovinné: `original`, `hraciOd`, `hraciDo` (99 = bez horní hranice), `nejlepsi` [čísla], `casOd`, `casDo` (minuty), `vek`,
 `narocnost` 1–5, `hodnoceni` 1–10, `velikost` (`mala`, `stredni`, `velka`), `kategorie` [texty], `autor`,
 `vydavatel`, `rok`, `jazyk`, `popis`, `rozsireni` [texty], `poznamka`, `pravidla` a `odkaz` (https),
-`foto` (`fotky/…jpg`), `barva` 1–10 (krabice bez fotky), `pujceno` true, `pridano` RRRR-MM-DD.
+`foto` (`fotky/…jpg`), `barva` 1–10 (krabice bez fotky), `pujceno` true,
+`prani` true (hra na seznamu přání, zatím ji nemáme, nepočítá se do sbírky), `pridano` RRRR-MM-DD.
 
 Všechno v repozitáři je veřejné: nepsat, komu je hra půjčená ani kde bydlí.
 
 ## Úpravy
 - **Na stránce:** Správa katalogu a klíč z GitHubu (fine-grained token, jen tento repozitář, Contents: Read and write).
+- **Seznam přání:** odkaz přímo na něj je `#prani` za adresou katalogu.
 - **V souboru:** upravit `games.json`, commit, push. Před úpravou `git pull`, stránka mohla mezitím něco uložit.

@@ -18,8 +18,8 @@ const NAROKY = [['Úplná pohoda', 1, 1], ['Lehká', 2, 2], ['Chce to přemýšl
 const pref = {get(k) { try { return localStorage.getItem('deskovky.' + k); } catch { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem('deskovky.' + k) : localStorage.setItem('deskovky.' + k, v); } catch {} }};
 
-let hry = [], videt = [], chyba = '';
-let pohled = ['police', 'mapa', 'karty', 'seznam'].includes(pref.get('pohled')) ? pref.get('pohled') : 'police';
+let hry = [], vyber = [], videt = [], chyba = '';   // všechny záznamy, sbírka nebo přání podle pohledu, po filtrech
+let pohled = ['police', 'mapa', 'karty', 'seznam', 'prani'].includes(pref.get('pohled')) ? pref.get('pohled') : 'police';
 const nahledy = {};   // čerstvě nahrané fotky, než je GitHub Pages zveřejní
 
 const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.codePointAt(0)) >>> 0, 7);
@@ -49,7 +49,7 @@ const RAZENI = {
 function filtruj() {
   const slova = bez($('f-text').value).split(/\s+/).filter(Boolean), n = +$('f-hraci').value, t = +$('f-cas').value,
     v = +$('f-vek').value, k = $('f-kat').value, r = RAZENI[$('f-razeni').value] || RAZENI.nazev;
-  videt = hry.filter(h => {
+  videt = vyber.filter(h => {
     const text = bez([h.nazev, h.original, h.autor, h.vydavatel, ...(h.kategorie || []), ...(h.rozsireni || [])].join(' '));
     const od = h.hraciOd || h.hraciDo, dO = h.hraciDo || h.hraciOd;
     return slova.every(s => text.includes(s)) && (!n || (od && (n === 8 ? dO >= 8 : od <= n && dO >= n)))
@@ -78,22 +78,32 @@ const seznam = () => `<table><thead><tr><th>Hra</th><th>Hráči</th><th>Minut</t
   <tbody>${videt.map(h => `<tr data-id="${esc(h.id)}"><td><button data-id="${esc(h.id)}">${esc(h.nazev)}</button>${h.pujceno ? ' <span class="tag">Půjčeno</span>' : ''}</td><td class="num">${esc(hraci(h))}</td><td class="num">${esc(cas(h))}</td>
   <td class="opt">${h.vek ? +h.vek + '+' : ''}</td><td class="opt">${pipy(h.narocnost)}</td><td class="opt">${esc((h.kategorie || []).join(', '))}</td></tr>`).join('')}</tbody></table>`;
 
+// Přání: odkaz a poznámka jsou vidět rovnou, ať se podle seznamu dá vybírat dárek.
+const prani = () => `<div class="prani">${videt.map(h => `<article data-id="${esc(h.id)}">${obal(h)}<div><button data-id="${esc(h.id)}"><h3>${esc(h.nazev)}</h3></button>
+  <p>${[lidi(h), cas(h) && cas(h) + ' min', h.vek && `od ${+h.vek} let`].filter(Boolean).map(esc).join(', ')}</p>${h.poznamka || h.popis ? `<p class="pre">${esc(h.poznamka || h.popis)}</p>` : ''}
+  ${web(h.odkaz) ? `<a href="${esc(web(h.odkaz))}" target="_blank" rel="noopener">Odkaz na hru</a>` : ''}</div></article>`).join('')}</div>`;
+
+function kategorie() {
+  const s = $('f-kat'), byla = s.value, kat = [...new Set(vyber.flatMap(h => h.kategorie || []))].sort((a, b) => a.localeCompare(b, 'cs'));
+  s.innerHTML = '<option value="">Všechny</option>' + kat.map(k => `<option>${esc(k)}</option>`).join('');
+  s.value = kat.includes(byla) ? byla : '';
+}
 function kresli() {
-  filtruj();
+  const jePrani = pohled === 'prani';
+  vyber = hry.filter(h => !!h.prani === jePrani);
+  kategorie(); filtruj();
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === pohled));
-  $('pocet').textContent = chyba ? '' : videt.length === hry.length ? her(hry.length) : `${videt.length} z ${hry.length}`;
-  $('losuj').disabled = !videt.length;
+  $('pocet').textContent = chyba ? '' : videt.length !== vyber.length ? `${videt.length} z ${vyber.length}` : jePrani ? `${vyber.length} přání` : her(vyber.length);
+  $('losuj').disabled = !videt.length; $('losuj').hidden = jePrani;
+  $('nova').textContent = jePrani ? 'Přidat přání' : 'Přidat hru';
   $('obsah').innerHTML = chyba ? `<div class="empty"><h2>Katalog se nenačetl</h2><p>${esc(chyba)}</p></div>`
-    : !hry.length ? `<div class="empty"><h2>Police zatím čeká na první hru</h2><p>Hry se přidávají ve Správě katalogu dole na stránce. Jak bude katalog vypadat plný, ukazuje <a href="?ukazka">ukázka s vymyšlenou sbírkou</a>.</p></div>`
+    : !vyber.length && jePrani ? `<div class="empty"><h2>Zatím si nic nepřejeme</h2><p>Až nás nějaká hra zaujme, objeví se tady.${window.sprava?.zapnuta ? ' Přidáš ji tlačítkem Přidat přání dole na stránce.' : ''}</p></div>`
+    : !vyber.length ? `<div class="empty"><h2>Police zatím čeká na první hru</h2><p>Hry se přidávají ve Správě katalogu dole na stránce. Jak bude katalog vypadat plný, ukazuje <a href="?ukazka">ukázka s vymyšlenou sbírkou</a>.</p></div>`
     : !videt.length ? `<div class="empty"><h2>Tomuhle nic neodpovídá</h2><p>Zkus uvolnit počet hráčů nebo čas, případně zrušit filtry.</p></div>`
-    : {police, mapa, karty, seznam}[pohled]();
+    : {police, mapa, karty, seznam, prani}[pohled]();
 }
 function nastavHry(data) {
   hry = data.filter(h => h && h.id && h.nazev); chyba = '';
-  const s = $('f-kat'), byla = s.value;
-  const kat = [...new Set(hry.flatMap(h => h.kategorie || []))].sort((a, b) => a.localeCompare(b, 'cs'));
-  s.innerHTML = '<option value="">Všechny</option>' + kat.map(k => `<option>${esc(k)}</option>`).join('');
-  s.value = kat.includes(byla) ? byla : '';
   kresli();
 }
 
@@ -105,9 +115,9 @@ function detail(id) {
     ['Autor', h.autor], ['Vydavatel', h.vydavatel], ['Rok vydání', h.rok], ['Jazyk', h.jazyk], ['Kategorie', (h.kategorie || []).join(', ')]].filter(r => r[1]);
   const odkazy = [['Pravidla', web(h.pravidla)], ['Víc o hře', web(h.odkaz)]].filter(o => o[1]);
   d.innerHTML = `<div class="bar"><button data-jdi="${esc(videt[i - 1]?.id)}" ${i > 0 ? '' : 'disabled'}>Předchozí</button><button data-jdi="${esc(videt[i + 1]?.id)}" ${i >= 0 && i < videt.length - 1 ? '' : 'disabled'}>Další</button>
-    ${window.sprava?.zapnuta ? `<button data-uprav="${esc(h.id)}">Upravit</button>` : ''}<button class="end" data-zavri>Zavřít</button></div>
+    ${window.sprava?.zapnuta ? `${h.prani ? `<button class="main" data-mame="${esc(h.id)}">Už ji máme</button>` : ''}<button data-uprav="${esc(h.id)}">Upravit</button>` : ''}<button class="end" data-zavri>Zavřít</button></div>
   <div class="det"><div>${obal(h)}</div><div>
-    <div><h2 id="d-nazev">${esc(h.nazev)}</h2>${h.original && h.original !== h.nazev ? `<p class="sub">${esc(h.original)}</p>` : ''}${h.pujceno ? '<p class="sub"><span class="tag">Teď je půjčená</span></p>' : ''}</div>
+    <div><h2 id="d-nazev">${esc(h.nazev)}</h2>${h.original && h.original !== h.nazev ? `<p class="sub">${esc(h.original)}</p>` : ''}${h.prani ? '<p class="sub"><span class="tag">Na seznamu přání</span></p>' : h.pujceno ? '<p class="sub"><span class="tag">Teď je půjčená</span></p>' : ''}</div>
     ${h.popis ? `<p class="pre">${esc(h.popis)}</p>` : ''}
     ${h.hraciOd || h.hraciDo ? `<div><h3>Počet hráčů</h3><div class="players">${Array.from({length: max}, (_, k) => k + 1).map(k => `<i class="${(h.nejlepsi || []).includes(k) ? 'best' : k >= (h.hraciOd || h.hraciDo) && k <= (h.hraciDo || h.hraciOd) ? 'on' : ''}">${k}</i>`).join('')}</div>${h.hraciDo >= 99 ? '<p class="sub">I ve větším počtu</p>' : ''}${(h.nejlepsi || []).length ? `<p class="sub">Nejlepší v ${esc(h.nejlepsi.join(', '))}</p>` : ''}</div>` : ''}
     ${h.narocnost ? `<div><h3>Náročnost</h3>${pipy(h.narocnost)}</div>` : ''}
@@ -119,19 +129,23 @@ function detail(id) {
   if (!d.open) d.showModal();
   d.scrollTop = 0;
 }
-const zHashe = () => detail(decodeURIComponent(location.hash.slice(1)));
+const zHashe = () => {
+  if (location.hash === '#prani') { pohled = 'prani'; kresli(); }   // odkaz přímo na seznam přání
+  detail(decodeURIComponent(location.hash.slice(1)));
+};
 const jdi = id => { location.hash = id; };
 
-document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { pohled = b.dataset.view; pref.set('pohled', pohled); kresli(); });
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { pohled = b.dataset.view; pref.set('pohled', pohled); if (location.hash) history.replaceState(null, '', location.pathname + location.search); kresli(); });
 $('filtry').addEventListener('input', kresli);
 $('filtry').addEventListener('reset', () => setTimeout(kresli));
 $('filtry').addEventListener('submit', e => e.preventDefault());
-$('obsah').addEventListener('click', e => { const x = e.target.closest('[data-id]'); if (x) jdi(x.dataset.id); });
+$('obsah').addEventListener('click', e => { if (e.target.closest('a')) return; const x = e.target.closest('[data-id]'); if (x) jdi(x.dataset.id); });
 $('losuj').onclick = () => { const v = videt.filter(h => !h.pujceno), z = v.length ? v : videt; jdi(z[Math.floor(Math.random() * z.length)].id); };
 $('detail').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (e.target === $('detail') || b?.hasAttribute('data-zavri')) $('detail').close();
   else if (b?.dataset.jdi) jdi(b.dataset.jdi);
+  else if (b?.dataset.mame) { const id = b.dataset.mame; $('detail').close(); window.sprava.mame(id); }
   else if (b?.dataset.uprav) { const id = b.dataset.uprav; $('detail').close(); window.sprava.formular(id); }
 });
 $('detail').addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); });

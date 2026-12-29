@@ -70,6 +70,15 @@ background:linear-gradient(90deg,#ffffff40 0 3px,#0000 3px calc(100% - 4px),#000
 .cover b{position:absolute;inset:9% 9% auto;font:400 clamp(20px,2.4vw,28px)/1.02 var(--h);overflow-wrap:anywhere}
 .tag{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--red);color:#fff;font-size:13px;font-weight:500}
 
+/* přání */
+.prani{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.prani article{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;padding:14px;border-radius:12px;background:var(--card);cursor:pointer}
+.prani article>div{display:grid;gap:4px;align-content:start;justify-items:start}
+.prani button{min-height:32px;padding:0;border:0;text-align:left}.prani button:hover{background:none;text-decoration:underline}
+.prani h3{font-size:21px}.prani .cover b{display:none}
+.prani p{font-size:15px;color:var(--soft)}.prani .pre{color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.prani a{padding-block:6px;font-weight:500}
+
 /* seznam */
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
@@ -117,7 +126,7 @@ dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
 
 @media(max-width:1000px){.mapa{grid-template-columns:repeat(4,minmax(0,1fr))}.mapa>span{display:none}.mapa h3{grid-column:1/-1;font-size:20px}.pole.bez{grid-column:1/-1}}
 @media(max-width:700px){
-.views{margin-left:0;width:100%}.views button{flex:1 1 auto;padding-inline:6px}
+.views{margin-left:0;width:100%}.views button{flex:1 1 auto;padding-inline:3px;font-size:15px;white-space:nowrap}
 .filters{grid-template-columns:1fr 1fr}
 
 .cards{grid-template-columns:1fr 1fr;gap:18px 14px}

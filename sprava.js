@@ -71,6 +71,7 @@
       <label>Rozšíření (každé na řádek)<textarea id="u-rozsireni" rows="2">${esc((h.rozsireni || []).join('\n'))}</textarea></label>
       <label>Poznámka (uvidí ji každý)<textarea id="u-poznamka" rows="2">${esc(h.poznamka)}</textarea></label>
       <div class="grid">${pole('pravidla', 'Odkaz na pravidla', h, 'url', 'placeholder="https://" pattern="https://.*"')}${pole('odkaz', 'Odkaz na stránku hry', h, 'url', 'placeholder="https://" pattern="https://.*"')}<label>Fotka krabice<input id="u-soubor" type="file" accept="image/*"></label></div>
+      <label class="check"><input id="u-prani" type="checkbox" ${(nova ? pohled === 'prani' : h.prani) ? 'checked' : ''}> Je na seznamu přání, zatím ji nemáme</label>
       <label class="check"><input id="u-pujceno" type="checkbox" ${h.pujceno ? 'checked' : ''}> Hra je teď půjčená</label>
       <p class="err" role="alert"></p>
       <div class="foot"><button class="main">Uložit</button><button type="button" data-zrus>Zrušit</button>${nova ? '' : '<button type="button" class="del" id="u-smaz">Smazat hru</button>'}</div></form>`;
@@ -91,7 +92,8 @@
       z.nejlepsi = (v('nejlepsi').match(/\d+/g) || []).map(Number);
       z.kategorie = v('kategorie').split(',').map(x => x.trim()).filter(Boolean);
       z.rozsireni = v('rozsireni').split('\n').map(x => x.trim()).filter(Boolean);
-      z.pujceno = $('u-pujceno').checked;
+      z.prani = $('u-prani').checked;
+      z.pujceno = !z.prani && $('u-pujceno').checked;
       const soubor = $('u-soubor').files[0];
       if (soubor) z.foto = await nahrajFotku(soubor, slug(z.nazev));
       await uloz(data => {
@@ -99,16 +101,27 @@
         if (!nova && i < 0) throw new Error('Hru mezitím někdo smazal.');
         let cil = nova ? {id: slug(z.nazev), pridano: dnes()} : {...data[i]};
         for (let n = 2; nova && data.some(x => x.id === cil.id); n++) cil.id = `${slug(z.nazev)}-${n}`;
+        if (cil.prani && !z.prani) cil.pridano = dnes();
         Object.assign(cil, z);
         for (const k in cil) if (cil[k] === '' || cil[k] === false || (Array.isArray(cil[k]) && !cil[k].length)) delete cil[k];
         return nova ? [...data, cil] : data.map((x, j) => j === i ? cil : x);
       }, `${nova ? 'Přidána' : 'Upravena'} hra: ${z.nazev}`);
+      if (nova && z.prani !== (pohled === 'prani')) { pohled = z.prani ? 'prani' : 'police'; kresli(); }
     }); };
     if (!nova) $('u-smaz').onclick = e => {
       if (!e.target.dataset.jiste) { e.target.dataset.jiste = 1; e.target.textContent = 'Opravdu smazat?'; return; }
       proved(() => uloz(data => data.filter(x => x.id !== h.id), `Smazána hra: ${h.nazev}`));
     };
   }
+
+  // Z přání do sbírky na jedno kliknutí.
+  s.mame = async id => {
+    const nazev = hry.find(h => h.id === id)?.nazev; $('stav').textContent = 'Ukládám…';
+    try {
+      await uloz(data => data.map(h => { if (h.id !== id) return h; const {prani, ...x} = h; return {...x, pridano: dnes()}; }), `Do sbírky: ${nazev}`);
+      $('stav').textContent = `${nazev} je ve sbírce. Ostatním se změna ukáže asi za minutu.`;
+    } catch (x) { $('stav').textContent = `Neuloženo. ${x.message}`; }
+  };
 
   // Zmenšení přes canvas zároveň odstraní údaje o místě a přístroji z fotky.
   async function nahrajFotku(soubor, jmeno) {

@@ -328,5 +328,27 @@
   "popis": "Klasika pro dva, která se neomrzí.",
   "barva": 8,
   "pridano": "2026-12-13"
+ },
+ {
+  "id": "everdell",
+  "nazev": "Everdell",
+  "hraciOd": 1,
+  "hraciDo": 4,
+  "casOd": 40,
+  "casDo": 80,
+  "vek": 13,
+  "narocnost": 3,
+  "velikost": "velka",
+  "kategorie": [
+   "Strategická",
+   "Karetní"
+  ],
+  "autor": "James A. Wilson",
+  "rok": 2018,
+  "popis": "Lesní zvířátka staví město pod velkým stromem a shánějí na něj suroviny během čtyř ročních období.",
+  "poznamka": "Hráli jsme u kamarádů a moc se nám líbila.",
+  "barva": 4,
+  "prani": true,
+  "pridano": "2026-12-10"
  }
 ]
